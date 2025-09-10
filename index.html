@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cadastr_produ.php">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <title>Formulário Quantidade-Produto</title>
+</head>
+<body>
+
+    <style>
+
+
+        form{
+          margin-top: 40px;
+            margin-left: 20%;
+            display: grid;
+            grid-column: auto;
+            grid-auto-columns: auto;
+            gap: 20px;
+            padding: 40px;
+           font-weight: lighter;
+            border: 2px solid gray;
+             box-shadow: -17px 10px 1px #3a0202;
+            background-color: white;
+            transform-style: preserve-3d;
+    
+        perspective: 900;
+      
+        width: 460px;
+       
+       
+        padding-bottom: 35px;
+        padding-left: 120px;
+        padding-right: 60px;
+        height:280px;
+        border-bottom-left-radius: 248px;
+        border-top-left-radius: 210px;
+        border-top-right-radius: 220px;
+        border-bottom-right-radius: 200px;
+        border: 1px solid rgb(92, 90, 90);
+        border-right: 1px solid rgb(192, 190, 190);
+        }
+
+        button{
+          width: 120px;
+        }
+
+        span{
+            letter-spacing: 2px;
+            color: #3a2a2ae1;
+        }
+
+       
+
+        span:after{
+            content: " :";
+        }
+
+        button, input{
+            border-radius: 20px;
+        }
+
+        button:hover{
+            transform: scale(1.1);
+        }
+
+        input{
+            padding: 5px;
+            border-top: 1px solid ;
+         
+        }
+
+        .resposta_input-intro{
+            margin-top: 10%;
+            border-radius: 20px;
+            margin-left: 50%;
+            animation: fadein_bottom 8s ease-in-out ;
+            animation: pulse 4s ease-in-out alternate infinite;
+        }
+
+        input::placeholder{
+        font-weight: lighter;
+        font-size: 11px;
+       letter-spacing: 2px;
+        color: rgba(128, 128, 128, 0.527);
+        
+       filter:brightness(2px);
+       
+       
+      }
+
+        input:focus::placeholder{
+        color:  transparent;
+        letter-spacing: 7px;
+      }
+   
+    
+     
+
+      input:focus{
+        outline: none;
+        border-bottom: 1px solid gray;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        
+       
+      }
+
+      @keyframes fadein_bottom{
+        0%{
+          margin-top: 90%;
+        }
+        20%{
+          margin-top: 80%;
+        }
+        50%{
+          margin-top: 60%;
+        }
+        70%{
+          margin-top: 50%;
+        }
+        100%{
+          margin-top: 10%;
+        }
+      }
+
+      @keyframes pulse{
+     0%{
+      transform: scale(1.1);
+     }
+     100%{
+      transform: scale(1.4);
+     }
+      }
+      
+    </style>
+
+
+   <form action="cadastr_produ.php" method="GET" onsubmit="return valida()">
+
+  <label for="product_name" >
+    <span>Produto</span>
+    <input type="text" name="product_name" id="product_name" placeholder=" Produtos no Estoque">
+  </label>
+
+  <label for="currency_value">
+    <span>Valor</span>
+    <input type="number" name="currency_value" placeholder=" R$">
+  </label>
+
+  <label for="quantidade_estoque">
+    <span>Quantidade</span>
+    <input type="number" name="quantidade_estoque" placeholder=" Quantidade Desejada">
+  </label>
+
+  <button type="submit" value="Cadastro">Cadastro
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart4" viewBox="0 0 16 16">
+  <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l.5 2H5V5zM6 5v2h2V5zm3 0v2h2V5zm3 0v2h1.36l.5-2zm1.11 3H12v2h.61zM11 8H9v2h2zM8 8H6v2h2zM5 8H3.89l.5 2H5zm0 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>
+</svg>
+
+  </button>
+
+    </form>
+  
+  <p class="resposta_input-intro"></p>
+
+  <script>
+
+function valida(){
+
+  const iconAlert = `\u{26A0}\u{FE0F}`;
+   var nome = String(document.getElementById("product_name").value);
+   var valor = Number(document.getElementsByName("currency_value")[0].value);
+   var quantidade = Number(document.getElementsByName("quantidade_estoque")[0].value);
+   const respostaInputInvalido = document.getElementsByClassName("resposta_input-intro")[0];
+
+respostaInputInvalido.style.border = `1px solid gray`;
+respostaInputInvalido.style.padding = '10px';
+respostaInputInvalido.style.width = `150px`;
+
+
+   let valida = true;
+
+   if(quantidade <= 0){
+    respostaInputInvalido.innerHTML = `Fora de Estoque! ${iconAlert} `;
+    return false;
+   }
+
+   return true;
+  
+  }
+
+  </script>
+ 
+
+
+</body>
+</html>
